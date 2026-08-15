@@ -35,8 +35,8 @@ export const PassClaimModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md pointer-events-auto font-mono">
-      <div className="glass-panel max-w-lg w-full p-6 rounded-3xl border border-cyan-500/40 shadow-[0_25px_70px_rgba(0,0,0,0.9)] relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 pointer-events-auto font-mono">
+      <div className="bg-[#060f1e] max-w-lg w-full p-6 rounded-3xl border border-slate-700 shadow-2xl relative">
         {/* Close button */}
         <button
           onClick={() => {
@@ -44,7 +44,7 @@ export const PassClaimModal: React.FC = () => {
             setPassModalOpen(false);
             setClaimed(false);
           }}
-          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -74,7 +74,7 @@ export const PassClaimModal: React.FC = () => {
                   placeholder="e.g. Rahul Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-cyan-200 focus:outline-none focus:border-cyan-400"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-cyan-200 focus:outline-none focus:border-cyan-400"
                   required
                 />
               </div>
@@ -88,7 +88,7 @@ export const PassClaimModal: React.FC = () => {
                   placeholder="e.g. IIT Bombay / BITS Pilani / MIT"
                   value={college}
                   onChange={(e) => setCollege(e.target.value)}
-                  className="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-cyan-200 focus:outline-none focus:border-cyan-400"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-cyan-200 focus:outline-none focus:border-cyan-400"
                   required
                 />
               </div>
@@ -100,7 +100,7 @@ export const PassClaimModal: React.FC = () => {
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-cyan-200 focus:outline-none focus:border-cyan-400"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-cyan-200 focus:outline-none focus:border-cyan-400"
                 >
                   <option value="Robowars & Autonomous Combat">Robowars & Autonomous Combat</option>
                   <option value="AI Neural Architectures">AI Neural Architectures</option>
@@ -113,7 +113,7 @@ export const PassClaimModal: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 text-black font-orbitron font-bold tracking-widest text-xs uppercase shadow-[0_0_20px_rgba(0,243,255,0.6)] hover:shadow-[0_0_35px_rgba(0,243,255,0.8)] transition-all cursor-pointer mt-2"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 text-black font-orbitron font-bold tracking-widest text-xs uppercase shadow-md transition-all cursor-pointer mt-2"
               >
                 MINT IIT BOMBAY VIP PASS
               </button>
@@ -126,15 +126,12 @@ export const PassClaimModal: React.FC = () => {
               <span>OFFICIAL PASS MINTED</span>
             </h2>
 
-            {/* Holographic Pass 3D Card */}
-            <div className="w-full relative rounded-2xl p-5 bg-gradient-to-br from-slate-900 via-cyan-950/40 to-slate-950 border-2 border-cyan-400/80 shadow-[0_0_30px_rgba(0,243,255,0.3)] overflow-hidden">
-              {/* Holographic background sheen */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/10 to-pink-500/10 pointer-events-none" />
-
+            {/* Solid Pass Card */}
+            <div className="w-full relative rounded-2xl p-5 bg-[#030914] border-2 border-cyan-400 shadow-xl overflow-hidden">
               {/* Pass Top Bar */}
-              <div className="flex items-center justify-between relative z-10 border-b border-cyan-500/30 pb-3">
+              <div className="flex items-center justify-between relative z-10 border-b border-slate-800 pb-3">
                 <TechfestLogo size="sm" showSubtitle={false} />
-                <span className="px-2 py-0.5 rounded bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 text-[9px] font-mono tracking-widest uppercase">
+                <span className="px-2 py-0.5 rounded bg-cyan-500 text-black text-[9px] font-mono tracking-widest uppercase font-bold">
                   VIP ALL ACCESS
                 </span>
               </div>
@@ -159,7 +156,7 @@ export const PassClaimModal: React.FC = () => {
               <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-[9px] text-slate-400 relative z-10">
                 <span>SERIAL: <strong className="text-slate-200">{serial}</strong></span>
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-pink-500" />
+                  <MapPin className="w-3 h-3 text-amber-400" />
                   POWAI, MUMBAI
                 </span>
               </div>
@@ -183,7 +180,7 @@ export const PassClaimModal: React.FC = () => {
                   soundFx.playClick();
                   setPassModalOpen(false);
                 }}
-                className="px-5 py-2.5 rounded-xl bg-cyan-500 text-black font-bold text-xs font-mono tracking-widest uppercase transition-all shadow-[0_0_15px_rgba(0,243,255,0.5)] cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-cyan-500 text-black font-bold text-xs font-mono tracking-widest uppercase transition-all shadow-md cursor-pointer"
               >
                 CONTINUE
               </button>

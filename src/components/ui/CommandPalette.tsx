@@ -159,10 +159,10 @@ export const CommandPalette: React.FC = () => {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/75 backdrop-blur-md pointer-events-auto">
-      <div className="glass-panel max-w-xl w-full rounded-2xl border border-cyan-500/40 shadow-[0_25px_70px_rgba(0,0,0,0.9)] overflow-hidden font-mono">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/85 pointer-events-auto">
+      <div className="bg-[#060f1e] max-w-xl w-full rounded-2xl border border-slate-700 shadow-2xl overflow-hidden font-mono">
         {/* Search Bar Input */}
-        <div className="flex items-center gap-3 p-4 border-b border-slate-800 bg-black/40">
+        <div className="flex items-center gap-3 p-4 border-b border-slate-800 bg-[#030914]">
           <Terminal className="w-5 h-5 text-cyan-400" />
           <input
             type="text"
@@ -194,10 +194,10 @@ export const CommandPalette: React.FC = () => {
                   setCommandPaletteOpen(false);
                   cmd.action();
                 }}
-                className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-cyan-500/10 hover:border-cyan-500/40 border border-transparent transition-all text-left cursor-pointer group"
+                className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-800 border border-transparent transition-all text-left cursor-pointer group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 group-hover:border-cyan-500/50">
+                  <div className="p-2 rounded-lg bg-[#030914] border border-slate-800 group-hover:border-cyan-500/50">
                     {cmd.icon}
                   </div>
                   <div>
@@ -210,7 +210,7 @@ export const CommandPalette: React.FC = () => {
                   </div>
                 </div>
 
-                <kbd className="text-[10px] text-slate-500 group-hover:text-cyan-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">
+                <kbd className="text-[10px] text-slate-400 group-hover:text-cyan-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">
                   WARP ↵
                 </kbd>
               </button>
@@ -223,7 +223,7 @@ export const CommandPalette: React.FC = () => {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="p-3 bg-slate-950/80 border-t border-slate-800 text-[10px] text-slate-500 flex items-center justify-between">
+        <div className="p-3 bg-[#030914] border-t border-slate-800 text-[10px] text-slate-500 flex items-center justify-between">
           <span>NAVIGATION CONSOLE</span>
           <span>PRESS ESC TO CLOSE</span>
         </div>

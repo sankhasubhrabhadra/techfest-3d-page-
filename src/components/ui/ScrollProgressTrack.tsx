@@ -12,12 +12,12 @@ export const ScrollProgressTrack: React.FC = () => {
   return (
     <div className="fixed right-4 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-center gap-3 select-none pointer-events-auto">
       {/* Track Line */}
-      <div className="relative flex flex-col items-center gap-4 py-3 px-2 rounded-full glass-panel border border-slate-800">
+      <div className="relative flex flex-col items-center gap-4 py-3 px-2 rounded-full bg-[#060f1e] border border-slate-700 shadow-xl">
         <div className="absolute top-0 bottom-0 w-[2px] bg-slate-800 rounded-full" />
         
         {/* Progress filling bar */}
         <div
-          className="absolute top-0 w-[2px] bg-gradient-to-b from-cyan-400 via-pink-500 to-amber-400 rounded-full transition-all duration-150"
+          className="absolute top-0 w-[2px] bg-gradient-to-b from-cyan-400 to-amber-400 rounded-full transition-all duration-150"
           style={{ height: `${Math.min(100, Math.max(0, scrollProgress * 100))}%` }}
         />
 
@@ -34,15 +34,15 @@ export const ScrollProgressTrack: React.FC = () => {
               aria-label={`Jump to ${sector.name}`}
             >
               <span
-                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-200 ${
                   isActive
-                    ? 'scale-150 bg-cyan-400 shadow-[0_0_12px_rgba(0,243,255,0.9)] ring-2 ring-cyan-300/50'
+                    ? 'scale-150 bg-cyan-400 ring-2 ring-cyan-300 shadow-md'
                     : 'bg-slate-700 hover:bg-slate-400'
                 }`}
               />
 
               {/* Tooltip on hover */}
-              <span className="absolute right-7 px-2.5 py-1 rounded bg-black/90 text-cyan-300 border border-cyan-500/30 text-[10px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+              <span className="absolute right-7 px-2.5 py-1 rounded bg-[#060f1e] text-cyan-300 border border-slate-700 text-[10px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl">
                 {sector.name}
               </span>
             </button>

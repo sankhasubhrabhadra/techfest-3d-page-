@@ -41,7 +41,7 @@ export const WorldInspectorPanel: React.FC = () => {
 
   return (
     <div className="fixed bottom-6 left-6 right-6 lg:left-auto lg:right-16 lg:bottom-12 z-20 pointer-events-auto max-w-lg w-full">
-      <div className="glass-panel p-5 rounded-2xl border border-cyan-500/30 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.8)] transition-all">
+      <div className="bg-[#060f1e] p-5 rounded-2xl border border-slate-700 shadow-2xl transition-all">
         {/* World Tabs Switcher */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-slate-800 scrollbar-none">
           {categories.map((cat) => {
@@ -56,8 +56,8 @@ export const WorldInspectorPanel: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/60 shadow-[0_0_12px_rgba(0,243,255,0.4)]'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent'
+                    ? 'bg-cyan-500 text-black font-bold'
+                    : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800 border border-transparent'
                 }`}
               >
                 {cat.icon}
@@ -77,7 +77,7 @@ export const WorldInspectorPanel: React.FC = () => {
               WORLD SECTOR // 0{categories.findIndex((c) => c.id === activeWorld) + 1}
             </span>
             <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               SYNCHRONIZED
             </span>
           </div>
@@ -96,10 +96,10 @@ export const WorldInspectorPanel: React.FC = () => {
         </p>
 
         {/* Live Specs & Telemetry Grid */}
-        <div className="mt-3.5 grid grid-cols-3 gap-2 bg-black/40 p-2.5 rounded-xl border border-slate-800">
+        <div className="mt-3.5 grid grid-cols-3 gap-2 bg-[#030914] p-2.5 rounded-xl border border-slate-800">
           {worldInfo.stats.map((stat, i) => (
             <div key={i} className="flex flex-col">
-              <span className="text-[9px] font-mono text-slate-500 tracking-wider uppercase">
+              <span className="text-[9px] font-mono text-slate-400 tracking-wider uppercase">
                 {stat.label}
               </span>
               <span className="text-xs font-mono font-bold text-cyan-300 mt-0.5">
@@ -129,14 +129,14 @@ export const WorldInspectorPanel: React.FC = () => {
           <button
             onClick={runSimulation}
             disabled={simulating}
-            className="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-600/20 hover:from-cyan-500/30 hover:to-blue-600/30 border border-cyan-500/40 text-cyan-300 text-xs font-mono tracking-widest uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/50 text-cyan-300 text-xs font-mono tracking-widest uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Play className={`w-3.5 h-3.5 ${simulating ? 'animate-spin' : ''}`} />
-            <span>{simulating ? 'COMPUTING QUANTUM TENSORS...' : `RUN ${activeWorld.toUpperCase()} SIMULATION`}</span>
+            <span>{simulating ? 'COMPUTING TENSORS...' : `RUN ${activeWorld.toUpperCase()} SIMULATION`}</span>
           </button>
 
           {simResult && (
-            <div className="flex items-center gap-2 text-[10px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 p-2 rounded-lg">
+            <div className="flex items-center gap-2 text-[10px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 p-2 rounded-lg">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               <span>{simResult}</span>
             </div>

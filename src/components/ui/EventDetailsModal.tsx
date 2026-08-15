@@ -18,8 +18,8 @@ export const EventDetailsModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md pointer-events-auto">
-      <div className="glass-panel max-w-xl w-full p-6 rounded-2xl border border-cyan-500/40 shadow-[0_20px_60px_rgba(0,0,0,0.9)] relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 pointer-events-auto">
+      <div className="bg-[#060f1e] max-w-xl w-full p-6 rounded-2xl border border-slate-700 shadow-2xl relative">
         {/* Close Button */}
         <button
           onClick={() => {
@@ -28,7 +28,7 @@ export const EventDetailsModal: React.FC = () => {
             setRegistered(false);
             setTeamName('');
           }}
-          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -39,9 +39,9 @@ export const EventDetailsModal: React.FC = () => {
             <span
               className="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-widest font-bold"
               style={{
-                backgroundColor: `${selectedEvent.accentColor}20`,
+                backgroundColor: `${selectedEvent.accentColor}25`,
                 color: selectedEvent.accentColor,
-                border: `1px solid ${selectedEvent.accentColor}60`,
+                border: `1px solid ${selectedEvent.accentColor}80`,
               }}
             >
               {selectedEvent.category}
@@ -64,7 +64,7 @@ export const EventDetailsModal: React.FC = () => {
 
         {/* Event Stats Grid */}
         <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800 flex flex-col">
+          <div className="bg-[#030914] p-2.5 rounded-xl border border-slate-800 flex flex-col">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-400">
               <Trophy className="w-3.5 h-3.5" />
               <span>PRIZE POOL</span>
@@ -74,7 +74,7 @@ export const EventDetailsModal: React.FC = () => {
             </span>
           </div>
 
-          <div className="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800 flex flex-col">
+          <div className="bg-[#030914] p-2.5 rounded-xl border border-slate-800 flex flex-col">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-cyan-400">
               <Calendar className="w-3.5 h-3.5" />
               <span>DATE</span>
@@ -84,7 +84,7 @@ export const EventDetailsModal: React.FC = () => {
             </span>
           </div>
 
-          <div className="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800 flex flex-col">
+          <div className="bg-[#030914] p-2.5 rounded-xl border border-slate-800 flex flex-col">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-purple-400">
               <MapPin className="w-3.5 h-3.5" />
               <span>VENUE</span>
@@ -94,7 +94,7 @@ export const EventDetailsModal: React.FC = () => {
             </span>
           </div>
 
-          <div className="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800 flex flex-col">
+          <div className="bg-[#030914] p-2.5 rounded-xl border border-slate-800 flex flex-col">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-pink-400">
               <Users className="w-3.5 h-3.5" />
               <span>TEAM SIZE</span>
@@ -114,7 +114,7 @@ export const EventDetailsModal: React.FC = () => {
             {selectedEvent.tracks.map((track, i) => (
               <span
                 key={i}
-                className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700"
+                className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-850 text-slate-300 border border-slate-700"
               >
                 {track}
               </span>
@@ -136,14 +136,14 @@ export const EventDetailsModal: React.FC = () => {
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold text-xs font-mono tracking-widest uppercase transition-all shadow-[0_0_15px_rgba(0,243,255,0.5)] flex items-center justify-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold text-xs font-mono tracking-widest uppercase transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>CONFIRM REGISTRATION</span>
               </button>
             </form>
           ) : (
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-mono">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs font-mono">
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
               <div>
                 <div className="font-bold">SLOT RESERVED FOR TEAM "{teamName.toUpperCase()}"</div>
