@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-orbitron: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-space: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-syne: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* IIT Bombay Theme Colors */
+    --iitb-blue: #003366;
+    --iitb-gold: #f59e0b;
+    --iitb-cyan: #00f3ff;
+    --iitb-navy: #050e1d;
+  }
+
+  body {
+    font-family: var(--font-space);
+    background-color: #030914;
+    color: #f8fafc;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Smooth Scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030914;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #00f3ff, #f59e0b);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00f3ff;
+  }
+}
+
+.font-orbitron {
+  font-family: var(--font-orbitron);
+}
+.font-space {
+  font-family: var(--font-space);
+}
+.font-syne {
+  font-family: var(--font-syne);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Crystal-Clear Glassmorphism with IIT Bombay Accents */
+.glass-panel {
+  background: rgba(5, 14, 29, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 243, 255, 0.22);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 51, 102, 0.2);
+}
+
+.glass-panel-gold {
+  background: rgba(8, 18, 34, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(245, 158, 11, 0.1);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 20px rgba(0, 243, 255, 0.7), 0 0 40px rgba(0, 243, 255, 0.4);
+}
+
+.glow-gold {
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.8), 0 0 40px rgba(245, 158, 11, 0.4);
+}
+
+.box-glow-cyan {
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.3), inset 0 0 15px rgba(0, 243, 255, 0.15);
+}
+
+.box-glow-gold {
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.3), inset 0 0 15px rgba(245, 158, 11, 0.15);
+}
+
+/* Crisp Scanline */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.03); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
