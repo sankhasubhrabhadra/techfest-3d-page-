@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/techfest-3d-page-/',
+  base: './',
   plugins: [
     react(),
     tailwindcss(),
