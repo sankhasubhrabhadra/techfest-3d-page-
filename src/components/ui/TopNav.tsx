@@ -18,7 +18,7 @@ export const TopNav: React.FC = () => {
   ];
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-30 pointer-events-auto hidden md:flex items-center gap-1.5 p-1 rounded-full bg-[#060f1e] border border-slate-700 shadow-xl">
+    <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-30 pointer-events-auto hidden md:flex items-center gap-8">
       {navItems.map((item) => {
         const isActive = currentScene === item.id;
         return (
@@ -28,13 +28,26 @@ export const TopNav: React.FC = () => {
               soundFx.playClick();
               teleportToScene(item.id);
             }}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-mono tracking-widest uppercase transition-all duration-200 cursor-pointer ${
-              isActive
-                ? 'bg-cyan-500 text-black font-bold shadow-md'
-                : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800 border border-transparent'
-            }`}
+            className="group relative flex flex-col items-center py-1 cursor-pointer bg-transparent border-0 outline-none"
           >
-            {item.label}
+            <span
+              className={`text-xs font-mono tracking-[0.2em] uppercase transition-all duration-200 ${
+                isActive
+                  ? 'text-cyan-300 font-bold drop-shadow-[0_0_8px_rgba(0,243,255,0.7)]'
+                  : 'text-slate-400 hover:text-slate-100'
+              }`}
+            >
+              {item.label}
+            </span>
+
+            {/* Clean minimalist active underline indicator (no box/capsule) */}
+            <span
+              className={`h-[2px] rounded-full transition-all duration-300 mt-1 ${
+                isActive
+                  ? 'w-full bg-cyan-400 shadow-[0_0_8px_rgba(0,243,255,0.9)]'
+                  : 'w-0 bg-transparent group-hover:w-1/2 group-hover:bg-slate-500'
+              }`}
+            />
           </button>
         );
       })}
