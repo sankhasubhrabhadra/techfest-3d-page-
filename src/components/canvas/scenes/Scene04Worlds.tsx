@@ -35,7 +35,6 @@ const AIWorld: React.FC<{ mousePos: { x: number; y: number } }> = ({ mousePos })
           lines.push(nodes[i].x, nodes[i].y, nodes[i].z);
           lines.push(nodes[j].x, nodes[j].y, nodes[j].z);
 
-          // Data packet mid-point
           const mid = nodes[i].clone().lerp(nodes[j], 0.5);
           pulses.push(mid.x, mid.y, mid.z);
         }
@@ -137,7 +136,7 @@ const RoboticsWorld: React.FC<{ mousePos: { x: number; y: number } }> = ({ mouse
       ringRef.current.rotation.y += delta * 0.6;
     }
     if (bladeRef.current) {
-      bladeRef.current.rotation.z += delta * 15.0; // High speed saw rotation
+      bladeRef.current.rotation.z += delta * 15.0;
     }
     if (laserRef.current) {
       const pulse = 0.8 + Math.sin(t * 8) * 0.3;
@@ -423,26 +422,36 @@ const CyberWorld: React.FC<{ mousePos: { x: number; y: number } }> = ({ mousePos
 };
 
 // WORLD 05: SYNTHETIC BIOTECH & BIONICS (Double Helix)
+interface DnaPair {
+  x1: number;
+  z1: number;
+  x2: number;
+  z2: number;
+  y: number;
+}
+
 const BioWorld: React.FC<{ mousePos: { x: number; y: number } }> = ({ mousePos }) => {
   const groupRef = useRef<THREE.Group>(null);
   const pairCount = 20;
 
-  const [pairs] = useMemo(() => {
-    return Array.from({ length: pairCount }, (_, i) => {
+  const pairs: DnaPair[] = useMemo(() => {
+    const list: DnaPair[] = [];
+    for (let i = 0; i < pairCount; i++) {
       const t = (i / pairCount) * Math.PI * 4;
       const y = (i - pairCount / 2) * 0.3;
       const radius = 1.3;
-      return {
+      list.push({
         x1: Math.cos(t) * radius,
         z1: Math.sin(t) * radius,
         x2: Math.cos(t + Math.PI) * radius,
         z2: Math.sin(t + Math.PI) * radius,
         y,
-      };
-    });
+      });
+    }
+    return list;
   }, [pairCount]);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (groupRef.current) {
       groupRef.current.rotation.y += delta * 0.8 + mousePos.x * 0.1;
       groupRef.current.rotation.x = mousePos.y * 0.2;
@@ -453,17 +462,14 @@ const BioWorld: React.FC<{ mousePos: { x: number; y: number } }> = ({ mousePos }
     <group ref={groupRef} position={[0, 0, 0]}>
       {pairs.map((p, idx) => (
         <group key={idx}>
-          {/* Strand 1 Node */}
           <mesh position={[p.x1, p.y, p.z1]}>
             <sphereGeometry args={[0.16, 16, 16]} />
             <meshStandardMaterial color="#10b981" emissive="#10b981" emissiveIntensity={1.5} />
           </mesh>
-          {/* Strand 2 Node */}
           <mesh position={[p.x2, p.y, p.z2]}>
             <sphereGeometry args={[0.16, 16, 16]} />
             <meshStandardMaterial color="#00f3ff" emissive="#00f3ff" emissiveIntensity={1.5} />
           </mesh>
-          {/* Base Pair Bridge */}
           <mesh position={[(p.x1 + p.x2) / 2, p.y, (p.z1 + p.z2) / 2]}>
             <boxGeometry args={[1.8, 0.04, 0.04]} />
             <meshStandardMaterial color="#ffffff" emissive="#10b981" emissiveIntensity={0.6} />
