@@ -6,8 +6,9 @@ import { useExperience } from '../../../context/ExperienceContext';
 export const Scene07ParticleField: React.FC = () => {
   const { mousePos, performanceMode, scrollProgress } = useExperience();
   const pointsRef = useRef<THREE.Points>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
 
-  const count = performanceMode === 'low' ? 600 : performanceMode === 'medium' ? 1400 : 2200;
+  const count = performanceMode === 'low' ? 800 : performanceMode === 'medium' ? 1800 : 3000;
 
   const [positions, initialPositions, colors, phases] = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -17,13 +18,15 @@ export const Scene07ParticleField: React.FC = () => {
 
     const palette = [
       new THREE.Color('#00f3ff'),
-      new THREE.Color('#10b981'),
+      new THREE.Color('#f59e0b'),
       new THREE.Color('#38bdf8'),
-      new THREE.Color('#ffd700'),
+      new THREE.Color('#ff0055'),
+      new THREE.Color('#ffffff'),
     ];
 
     for (let i = 0; i < count; i++) {
-      const radius = 2.0 + Math.random() * 8.0;
+      // Swirling torus & sphere morph distribution
+      const radius = 2.0 + Math.random() * 9.0;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(Math.random() * 2 - 1);
 
@@ -53,15 +56,19 @@ export const Scene07ParticleField: React.FC = () => {
   useFrame((state, delta) => {
     if (!pointsRef.current) return;
     const t = state.clock.elapsedTime;
-    pointsRef.current.rotation.y += delta * 0.1;
-    pointsRef.current.rotation.z += delta * 0.05;
+    pointsRef.current.rotation.y += delta * 0.15;
+    pointsRef.current.rotation.z += delta * 0.08;
+
+    if (ringRef.current) {
+      ringRef.current.rotation.x = t * 0.4;
+      ringRef.current.rotation.y = t * 0.6;
+    }
 
     const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
     const arr = posAttr.array as Float32Array;
 
-    // Pointer target in local space
-    const targetX = mousePos.x * 6.0;
-    const targetY = mousePos.y * 5.0;
+    const targetX = mousePos.x * 7.0;
+    const targetY = mousePos.y * 6.0;
 
     for (let i = 0; i < count; i++) {
       const idx = i * 3;
@@ -70,25 +77,27 @@ export const Scene07ParticleField: React.FC = () => {
       const iz = initialPositions[idx + 2];
       const phase = phases[i];
 
-      // Swirling wave motion
-      const wave = Math.sin(t * 1.8 + phase) * 0.35;
+      // Morphing harmonic vortex wave
+      const wave = Math.sin(t * 2.2 + phase) * 0.4;
+      const spiralX = Math.cos(t * 1.5 + phase) * 0.3;
+      const spiralY = Math.sin(t * 1.5 + phase) * 0.3;
 
-      // Distance to cursor
+      // Cursor magnetic repulsion
       const dx = arr[idx] - targetX;
       const dy = arr[idx + 1] - targetY;
       const distSq = dx * dx + dy * dy;
 
       let repelX = 0;
       let repelY = 0;
-      if (distSq < 16) {
-        const force = (16 - distSq) / 16;
-        repelX = (dx / (Math.sqrt(distSq) + 0.1)) * force * 1.5;
-        repelY = (dy / (Math.sqrt(distSq) + 0.1)) * force * 1.5;
+      if (distSq < 25) {
+        const force = (25 - distSq) / 25;
+        repelX = (dx / (Math.sqrt(distSq) + 0.01)) * force * 2.2;
+        repelY = (dy / (Math.sqrt(distSq) + 0.01)) * force * 2.2;
       }
 
-      arr[idx] = ix * (1 + wave * 0.15) + repelX;
-      arr[idx + 1] = iy * (1 + wave * 0.15) + repelY;
-      arr[idx + 2] = iz * (1 + wave * 0.15);
+      arr[idx] = ix * (1 + wave * 0.2) + spiralX + repelX;
+      arr[idx + 1] = iy * (1 + wave * 0.2) + spiralY + repelY;
+      arr[idx + 2] = iz * (1 + wave * 0.2);
     }
     posAttr.needsUpdate = true;
   });
@@ -97,16 +106,28 @@ export const Scene07ParticleField: React.FC = () => {
 
   return (
     <group position={[0, 0, -255]}>
+      {/* Central Quantum Horizon Rings */}
+      <mesh ref={ringRef}>
+        <torusGeometry args={[4.5, 0.03, 16, 64]} />
+        <meshStandardMaterial
+          color="#00f3ff"
+          emissive="#00f3ff"
+          emissiveIntensity={1.2}
+          wireframe={true}
+        />
+      </mesh>
+
+      {/* 3,000+ Harmonic Reactive Particles */}
       <points ref={pointsRef}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[positions, 3]} />
           <bufferAttribute attach="attributes-color" args={[colors, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={0.12}
+          size={0.14}
           vertexColors={true}
           transparent={true}
-          opacity={0.85}
+          opacity={0.9}
           blending={THREE.AdditiveBlending}
         />
       </points>
